@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wordly | Dictionary</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Wordly</h1>
+    <p class="tagline">Look up any word. Save your favorites.</p>
+    <button id="theme-toggle" aria-label="Toggle dark and light theme">🌙 Dark Mode</button>
+  </header>
+
+  <main>
+    <!-- Search Section -->
+    <section class="search-section" aria-label="Word search">
+      <form id="search-form">
+        <label for="word-input" class="visually-hidden">Search for a word</label>
+        <input
+          type="text"
+          id="word-input"
+          name="word"
+          placeholder="Type a word... e.g. 'serendipity'"
+          aria-label="Word to search"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="search-btn">Search</button>
+      </form>
+    </section>
+
+    <!-- Status / Error Messages -->
+    <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+
+    <!-- Results Section -->
+    <section id="results" class="results-section" aria-live="polite">
+      <div id="word-card" class="word-card hidden">
+        <div class="word-card-header">
+          <div>
+            <h2 id="word-title"></h2>
+            <span id="word-phonetic" class="phonetic"></span>
+          </div>
+          <div class="word-card-actions">
+            <button id="play-audio" class="icon-btn hidden" aria-label="Play pronunciation">🔊</button>
+            <button id="save-word" class="icon-btn" aria-label="Save word to favorites">🤍</button>
+          </div>
+        </div>
+
+        <div id="meanings"></div>
+      </div>
+    </section>
+
+    <!-- Saved Words Section -->
+    <section class="saved-section" aria-label="Saved words">
+      <h2>Saved Words</h2>
+      <ul id="saved-list" class="saved-list">
+        <li class="empty-state" id="empty-saved">No saved words yet — click 🤍 on a result to save it.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data provided by the <a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">Free Dictionary API</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
